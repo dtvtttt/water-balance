@@ -1,0 +1,249 @@
+<!doctype html><html lang="vi" translate="no"><meta name="google" content="notranslate"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Biology | Water balance • Cân bằng nước</title>
+<style>
+*{box-sizing:border-box}body{background:#061628;color:#effaff;margin:0;font:15px Arial}main{max-width:1180px;margin:auto;padding:8px}header,nav,footer,#options,.group{display:flex;gap:6px;align-items:center;flex-wrap:wrap}header{padding:3px 4px 10px;border-bottom:1px solid #284159}img{width:46px}strong{color:#68efd4}h1{font-size:20px;margin:0 auto 0 10px}small{display:block;font-size:.86em;color:#bfd7eb;font-weight:400;margin-top:3px}button,select{cursor:pointer;background:#153149;color:white;border:1px solid #315571;border-radius:8px;font:600 14px Arial;padding:8px 11px}button:hover{border-color:#67f8dc}button.on,#play{color:#062634;background:#68efd4}button.on small{color:#0c4547}#options{justify-content:space-between;margin:8px 0}nav{align-items:stretch}nav button{flex:1;padding:6px 3px}canvas{width:100%;display:block;cursor:pointer}#note{margin:6px 0 9px;padding:10px 16px;background:#103049;border-left:4px solid #60e8cd;border-radius:8px;font-size:16px;line-height:1.35}#note small{font-size:15px;color:#c3dcec}footer{padding:4px 0;justify-content:center}input{flex:1;min-width:95px;accent-color:#68efd4}#time{font-variant-numeric:tabular-nums}#note b{color:#75f1d6}.group{gap:4px}
+@media(max-width:940px){button,select{font-size:13px;padding:6px}h1{font-size:17px}#options{justify-content:center}#note,#note small{font-size:14px}}
+main{max-width:1280px}button:focus-visible,select:focus-visible{outline:3px solid #ffdb77}#views{margin-right:8px}
+button.on small,#play small{color:#063d38}
+#panes{display:grid;grid-template-columns:45fr 73fr;gap:9px}
+#panes canvas{background:#0c263b;border-radius:14px;min-width:0}
+#options{margin:7px 0}#settings{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:7px 0}
+label{background:#112e44;border-radius:9px;font-size:14px;font-weight:bold;display:block;padding:8px 14px}
+output{float:right;color:#ffdf90}label input{width:100%;margin:8px 0 0}
+#legend{color:#bed9e9;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 25px;justify-content:center;padding:6px}
+#note{min-height:74px;margin:4px 0;display:grid;align-content:center}
+#time{white-space:nowrap}footer{gap:8px}#tabs{gap:5px}#tabs button{padding:6px 3px}#tabs small{font-size:13px}
+#full{font-size:20px;padding:5px 10px}#more,#info{display:none}
+#key{color:#a9c6d5;text-align:center;font-size:13px;margin:6px}
+.show main{height:100vh;height:100dvh;max-width:none;display:flex;flex-direction:column;gap:5px;padding:5px 1%}
+.show main>*{flex-shrink:0}
+.show #panes{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr)}
+.show #panes canvas{height:100%;width:100%;object-fit:contain;min-height:0}
+.show #key,.show:not(.params) #settings,.show:not(.info) #note{display:none}
+.show #more,.show #info{display:block}
+.show header{padding:0 0 4px}.show #options,.show #settings,.show #note{margin:0}
+.show #note{min-height:0}.show #legend{padding:2px}
+.show #options button,.show #tabs button{padding:5px 8px}
+.show #tabs button{font-size:15px}.show #tabs small{font-size:14px}
+.show #tabs{order:1}.show footer{order:2}
+.show #options{justify-content:flex-start}.show #level{margin-left:auto}
+.show #options small{display:inline;margin-left:6px}
+.show #options small:before{content:"/  "}
+.show #heading small{display:inline;margin-left:9px}
+.show #heading{font-size:18px}
+.show img{width:39px}
+@media(max-width:1050px),(max-height:570px){
+button,select,.show #options button,.show #tabs button{font-size:13px;padding:5px 7px}
+#views{margin:0}header strong{display:none}
+.show #options small,.show #heading small{display:none}
+#legend{font-size:12px;gap:5px 12px}
+.show #tabs small{font-size:12px}
+}
+@media(max-width:820px){
+#options{justify-content:center}#settings{gap:4px}label{font-size:12px;padding:7px}#legend{font-size:12px}
+header{justify-content:center}#heading{width:100%;order:5;text-align:center;margin:0;font-size:16px}#heading small{display:inline;margin-left:6px}
+.show #heading{display:none}.show header{justify-content:space-between}.show #level{margin-left:0}
+.show #options{justify-content:center}
+#tabs button,.show #tabs button,#tabs small,.show #tabs small{font-size:11px;padding:3px 1px}
+#note,#note small{font-size:13px}#options button, .show #options button,header button{font-size:12px;padding:5px}
+}
+@media(max-width:640px){
+main{padding:4px}#panes{grid-template-columns:1fr}#plant{max-height:340px;object-fit:contain}
+#tabs button{flex-basis:29%}#seek{order:7;flex-basis:100%}
+#settings{grid-template-columns:repeat(2,minmax(0,1fr))}label:last-child{grid-column:1/-1}label input{min-width:0}
+#logo{width:29px}.group{gap:3px}#options{gap:4px}button,select,header button,#options button,.show #options button{font-size:11px;padding:5px 4px}
+.show #panes{grid-template-rows:minmax(0,1fr) minmax(0,1.05fr)}.show #legend{font-size:10px;gap:2px 8px}
+.show #tabs button{flex-basis:18%}.show #tabs small{display:none}
+.show #note,.show #note small{font-size:12px;padding:4px}
+.show #settings{grid-template-columns:repeat(3,minmax(0,1fr))}.show label:last-child{grid-column:auto}
+.show label{font-size:11px;padding:4px}.show label output{float:none;display:block}
+footer{gap:4px}#time{font-size:12px}
+}
+@media(max-height:470px){
+.show img{width:26px}.show #heading,.show #tabs small,.show #views small,.show #legend{display:none}
+.show #tabs button{font-size:11px}.show main{gap:2px}.show header{justify-content:space-between}
+.show #options button,.show button,.show select{padding:3px;font-size:11px}
+.show #note,.show #note small{font-size:12px;padding:4px}
+}
+#level{display:none}#info{margin-left:auto}#legend{color:#ffdb90}#settings input{min-width:0}@media(max-width:640px){#settings,.show #settings{grid-template-columns:1fr 1fr}label:last-child{grid-column:auto}}</style>
+<main><header><img id="logo" alt="DTV"><strong>Biology</strong><h1 id="heading"></h1><div class="group" id="views"></div><div class="group" id="langs"></div></header>
+<section id="options"><div id="paths" class="group"></div><div id="level" class="group"></div><button id="more"></button><button id="info"></button></section>
+<div id="settings"></div><canvas id="cv" hidden style="display:none" width="2360" height="960"></canvas>
+<div id="panes"><canvas id="plant" width="900" height="960"></canvas><canvas id="detail" width="1460" height="960"></canvas></div>
+<div id="legend"></div><nav id="tabs"></nav><div id="note"></div>
+<footer><button id="play"></button><button id="reset">↺</button><input id="seek" type="range" min="0" max="50" step=".01"><span id="time"></span><select id="speed"></select><button id="full">⛶</button></footer>
+<div id="key"></div></main>
+<script>
+const emblem=new Image();emblem.src='data:image/webp;base64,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';
+const c=cv.getContext('2d'),old='#84caff',fresh='#55ecc7',rna='#ffc35f',ink='#061628',white='#f3f9ff',soft='#c2d7e8',colors={A:'#63e6ae',T:'#ff8e9d',G:'#ffd05d',C:'#76bfff',U:'#dfadff'},comp={A:'T',T:'A',G:'C',C:'G'};
+let t=0,last=null,running=true;
+function text(s,x,y,n,color=white,align='center',w=700){c.fillStyle=color;c.textAlign=align;c.font=w+' '+n+'px Liberation Sans, Arial';c.fillText(s,x,y)}
+function bar(x,y,u,z,col,w=3){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,z);c.stroke()}
+function box(x,y,w,h,col,r=9){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+const blue='#449ffd',red='#ff6579',O='#67f8dc',C='#ffce65',pi=Math.PI;
+function oval(x,y,a,b,col,edge,w=2,angle=0){c.beginPath();c.ellipse(x,y,a,b,angle,0,pi*2);c.fillStyle=col;c.fill();if(edge){c.strokeStyle=edge;c.lineWidth=w;c.stroke()}}
+function vec(x,y,u,z,col,w=4){let a=Math.atan2(z-y,u-x);bar(x,y,u,z,col,w);for(let q of [-.58,.58])bar(u,z,u-12*Math.cos(a+q),z-12*Math.sin(a+q),col,w)}
+function curve(s){let a=Math.max(0,Math.min(1,s));return a*a*(3-2*a)}
+
+const $=id=>document.getElementById(id);
+$('logo').src=emblem.src;
+function pair(s){let [a,b]=s.split('|');return !b||b===a?[a]:lang?[lang===1?a:b]:[a,b]}
+function html(s){let [a,b]=pair(s);return a+(b?'<small>'+b+'</small>':'')}
+function one(s){return pair(s).join(' / ')}
+function lab(s,x,y,n=19,col=white,w=390){
+ let ls=pair(s);ls.forEach((q,i)=>{let size=i?n-2:n;c.font='bold '+size+'px Arial';size=Math.min(size,size*w/Math.max(1,c.measureText(q).width));text(q,x,y+(i?1.08*n:0),size,i?soft:col)})
+}
+function dot(x,y,r,col){oval(x,y,r,r,col)}
+function shape(d,a,b,w=3){let p=new Path2D(d);if(a){c.fillStyle=a;c.fill(p)}if(b){c.strokeStyle=b;c.lineWidth=w;c.stroke(p)}}
+function travel(path,f){f=Math.max(0,Math.min(.99999,f))*(path.length-1);let i=Math.floor(f),q=f-i;return path[i].map((x,j)=>x+(path[i+1][j]-x)*q)}
+function pipe(path,col,w){c.beginPath();path.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function stream(path,v,col,n=4,r=6){for(let i=0;i<n;i++){let [x,y]=travel(path,(i/n+v)%1);dot(x,y,r,col)}}
+function group(id,labels,index,handle,stack=false){
+ let el=$(id);el.replaceChildren();labels.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML=stack?html(s):one(s);b.className=i===index?'on':'';b.onclick=()=>handle(i);el.append(b)})
+}
+let lang=0,level=0,route=0,step=-1,show=location.hash==='#present',env=[80,90,75],panel='',flow=0,loop=0;
+c.scale(2,2);c.lineCap=c.lineJoin='round';
+const bg='#0c263b',water='#59d9ff',gold='#ffcc64',vap='#c5b3ff',rose='#ff96ae',sage='#9ce6a8';
+const stages=['Intake|Thu nhận','Absorption|Hấp thụ','Transport|Vận chuyển','Water loss|Thải nước','Balance|Cân bằng'];
+const presets=[[1500,25,0,800],[1500,34,0,800],[1500,34,3,800]];
+env=presets[0].slice()
+const notes=[
+'Water comes from drinks and food. Cells also produce some water during metabolism.|Cơ thể nhận nước từ đồ uống và thức ăn. Quá trình chuyển hóa trong tế bào cũng tạo ra một phần nước.',
+'Most water is absorbed in the small intestine. The large intestine absorbs more of the remaining water.|Phần lớn nước được hấp thụ ở ruột non. Ruột già tiếp tục hấp thụ một phần nước còn lại.',
+'Blood plasma carries water to tissues. Water is exchanged between blood, tissue fluid and cells.|Huyết tương vận chuyển nước đến các mô. Nước trao đổi giữa máu, dịch mô và tế bào.',
+'Water leaves in urine, through the skin, in exhaled air and in feces. The kidneys can conserve water by reducing urine volume.|Nước ra ngoài qua nước tiểu, da, hơi thở và phân. Thận có thể tăng tái hấp thụ nước, làm giảm lượng nước tiểu.',
+'Compare water gained and lost over the same day. A negative difference means the body lost more water than it gained.|So sánh lượng nước vào và ra trong cùng một ngày. Hiệu số âm cho biết lượng nước mất đi lớn hơn lượng nước thu nhận.'
+]
+function model(){
+ let [drink,temp,e,food]=env,skin=500+Math.max(0,temp-25)*30+e*160,air=300+e*40,total=drink+food+200,urine=Math.round(Math.max(500,1500+.65*(total-2500)-.5*(skin+air-800))/10)*10,out=skin+air+urine+200;
+ return {drink,food,skin,air,total,urine,out,delta:total-out,work:e/4}
+}
+function bead(x,y,r){dot(x,y,r+1,'#124162');dot(x,y,r,water);dot(x-1,y-1,r*.38,'white')}
+function path(p,n=4,s=.42,r=5){pipe(p,'#1e668c',r+2);for(let i=0;i<n;i++)bead(...travel(p,(t*s+i/n)%1),r);vec(...travel(p,.39),...travel(p,.55),white,2)}
+function body(k,m){
+let {work}=m,v=t*(.55+work),shake=0,sky=water,hot=rose,panel=bg,signal=0;
+ box(0,0,450,480,panel,18);
+ let shade=signal<-.08?sky:signal>.1?hot:O;
+ let g=c.createRadialGradient(228,205,8,228,205,215);g.addColorStop(0,shade+'55');g.addColorStop(1,panel+'00');box(0,0,450,480,g,18);
+ c.save();c.translate(224+shake*3*Math.sin(53*v),27);
+ oval(0,408,94,9,'#071a2c');
+ bar(0,84,0,123,'#d99779',28);
+ oval(0,64,29,37,'#f3b592');
+ shape('M-30 66 Q-42 20 1 22 Q37 23 29 65 L21 51 Q-4 43 -22 57Z','#3d3445');
+ for(let d of [-1,1])dot(d*10,65,2.4,ink);shape("M-7 80 Q0 85 7 80",null,"#904338",2);
+ for(let d of [-1,1]){
+ let j=d*work*Math.sin(8*v);
+ let arm=[[d*45,133],[d*72,191+j*11],[d*(81+20*j),249+j*23]];
+ pipe(arm,'#dc9576',23);oval(...arm[2],11,17,'#f7b18c');
+ let leg=[[d*27,244],[d*34,317-j*19],[d*(39+j*16),392-Math.max(j,0)*35]];
+ pipe(leg,'#427495',33);pipe(leg,'#20425f',27);
+ bar(...leg[2],leg[2][0]+d*19,leg[2][1]+7,'#81ddd7',16);
+ pipe(leg.map(([x,y],i)=>[x,y+(i?0:2)]),'#ff9771',4+work*8+shake*6);
+ pipe(arm,'#ad493b',4+work*5);
+ }
+ shape('M-17 105 L-53 116 Q-65 119 -72 158 L-48 167 L-43 152 L-38 230 L38 230 L43 152 L48 167 L72 158 Q65 119 53 116 L17 105 Q0 130 -17 105Z','#166584','#65cde1',2);
+ shape('M-39 223 H39 L48 277 L10 280 L0 250 L-10 280 L-48 277Z','#183a59','#497e99',2);
+let breath=(1+Math.sin(t*(2+work*3)))/2;
+for(let d of [-1,1]){
+ oval(d*17,140,12+3*breath,20+3*breath,'#ef95a6','#ffd0c0',2,d*.24)
+ oval(d*27,194,9,14,'#b74159','#ffada2',2,d*.3)
+ pipe([[d*24,198],[d*22,228],[0,247]],gold,2)
+ for(let i=0;i<Math.floor(m.skin/200);i++){let u=(i*0.37+t*.55)%1;bead(d*(62+19*u+i%3*6),116+u*41+i*3,3)}
+}
+oval(0,249,11,10,gold)
+shape('M0 81 L0 158 Q2 166 12 164 Q31 163 19 180 Q10 188 -8 180',null,'#ffbc92',9)
+shape('M-13 218 V191 H13 V222 H-5 V233',null,'#dc856b',8)
+shape('M-8 199 H6 Q12 203 5 206 H-5 Q-10 210 -3 214 H6',null,'#ffdd9b',5)
+if(k<2)path([[-98,79],[0,81],[0,154],[15,175],[-5,186],[0,211]],6,.27,3)
+if(k===2)for(let d of [-1,1])path([[0,208],[0,146],[45*d,133],[72*d,191+d*work*Math.sin(v*8)*11]],5,.49,3)
+for(let i=0;i<5;i++){let f=(i/5+v*.42)%1;dot(14+f*87,78-22*f+Math.sin(i*6.6)*6,2+4*f,'#9bdffcaa')}
+if(k===3)path([[0,250],[0,290]],3,m.urine/2000,3)
+let [x,y,r]=[[0,81,22],[0,207,30],[0,142,34],[0,213,51],[0,182,82]][k];oval(x,y,r,r,'#ffce6509',gold,2)
+c.restore()
+for(let [s,x,y,u,z] of [['Drinks|Đồ uống',72,96,146,106],['Breath|Hơi thở',372,66,296,92],['Lungs|Phổi',72,168,205,167],['Skin|Da',375,151,300,183],['Intestines|Ruột',68,245,211,238],['Kidneys|Thận',377,229,251,221],['Bladder|Bàng quang',370,301,232,277]]){
+ lab(s,x,y,17,white,122);bar(x<200?124:321,y+5,u,z,soft,1.4);dot(u,z,3,soft)
+}
+lab(['Rest|Nghỉ ngơi','Light activity|Vận động nhẹ','Moderate activity|Vận động vừa','Vigorous activity|Vận động mạnh','Very vigorous|Vận động rất mạnh'][env[2]],224,452,17,O)
+}
+function zoom(k,m){
+box(12,10,706,228,'#102f46',16)
+const label=(s,x,y,col=white,w=180)=>lab(s,x,y,18,col,w)
+if(k===0){
+shape('M75 53 L86 146 H151 L162 53Z','#18587b','#a6e6ff',3)
+shape('M83 86 Q100 80 118 86 T155 86 L148 142 H89Z','#58d4ff')
+oval(362,105,38,45,'#ff765c');oval(390,105,36,45,'#ff8962');bar(376,72,365,42,'#bc965b',7);oval(389,46,21,9,'#91dc71',null,1,-.5)
+oval(602,97,66,51,'#22596a','#76d8be',3);oval(586,97,21,17,'#9991ee');for(let i=0;i<7;i++)bead(627+16*Math.sin(i),98+28*Math.cos(i+t),5)
+for(let [x,s,n] of [[120,'Drinks|Đồ uống',m.drink],[373,'Food|Thức ăn',m.food],[602,'Metabolism|Chuyển hóa',200]]){label(s,x,172);text(n+' mL',x,220,19,O)}
+}else if(k===1){
+label('Intestinal lumen|Lòng ruột',133,48,water,220);label('Intestinal lining|Biểu mô ruột',357,44,gold);label('Capillary|Mao mạch',579,43,rose)
+for(let i=0;i<5;i++){box(282+i*31,90,29,108,'#edb78d',12);oval(296+i*31,169,9,14,'#bb726f')}
+box(504,88,159,118,'#84384e',20);for(let j=0;j<5;j++)oval(529+j*27,104+((t*.39+j*.24)%1)*82,15,8,'#ef6473','#ffb4a8',2,j*.4)
+for(let j=0;j<2;j++)path([[72,114+j*69],[260,114+j*69],[451,114+j*69],[615,114+j*69]],10,.19)
+}else if(k===2){
+label('Capillary|Mao mạch',123,47,rose);label('Tissue fluid|Dịch mô',355,47,water);label('Cells|Tế bào',589,47,sage)
+box(34,85,174,130,'#7f304b',24);for(let i=0;i<6;i++)oval(60+i*23,108+((i/6+t*.28)%1)*88,18,9,'#e35d73','#ffa390',2,i)
+for(let d of [-1,1]){oval(565,149+d*35,87,32,'#31665d','#92dfb4',3);oval(603,149+d*35,19,14,'#86bfc1');let p=[[112,149+d*35],[345,149+d*35],[544,149+d*35]];path(d===1?p.reverse():p,8,.23)}
+}else if(k===3){
+for(let [j,s,n] of [[0,'Urine|Nước tiểu',m.urine],[1,'Skin|Qua da',m.skin],[2,'Breath|Hơi thở',m.air],[3,'Feces|Trong phân',200]]){
+ let x=102+j*174;label(s,x,45,white,154)
+ for(let i=0;i<4;i++){let u=(i/4+t*(.2+n/2500))%1;bead(x+Math.sin(i*5)*19,90+u*78,4+u*4)}
+ text(n+' mL',x,208,21,gold)
+}
+}else{
+label('Water balance|Cân bằng nước',365,49,white,350)
+let angle=Math.atan(-m.delta/3500);c.save();c.translate(365,132);c.rotate(angle);bar(-185,0,185,0,white,6);dot(-185,0,12,O);dot(185,0,12,gold);c.restore()
+shape('M365 132 L331 195 H399Z','#508299');dot(365,132,10,white)
+label('In|Vào',88,128,O,90);label('Out|Ra',642,128,gold,90)
+}
+}
+function chart(m){
+for(let [i,s,n,col] of [[0,'Water in|Nước vào',m.total,O],[1,'Water out|Nước ra',m.out,gold]]){
+ let y=274+i*60;lab(s,86,y,18,col,135);box(166,y-10,392,23,'#1a4059',11);box(166,y-10,392*n/4500,23,col,11);text(n+' mL',636,y+8,21,col)
+}
+box(12,386,706,81,'#081e32',14)
+lab(m.delta===0?'Balanced|Cân bằng':m.delta>0?'Inflow exceeds loss|Nước vào nhiều hơn nước ra':'Loss exceeds inflow|Nước ra nhiều hơn nước vào',220,420,20,white,394)
+text((m.delta>0?'+':'')+m.delta+' mL',565,437,31,m.delta<0?rose:O)
+}
+function render(){
+ let k=Math.min(4,Math.floor(t/10)),m=model();
+ box(0,0,1180,480,bg,0);
+ c.save();c.beginPath();c.rect(0,0,450,480);c.clip();body(k,m);c.restore();
+ c.save();c.translate(450,0);zoom(k,m);chart(m);c.restore();
+ $('plant').getContext('2d').drawImage(cv,0,0,900,960,0,0,900,960);
+ $('detail').getContext('2d').drawImage(cv,900,0,1460,960,0,0,1460,960);
+ if(step!==k){step=k;Array.from($('tabs').children).forEach((b,i)=>b.classList.toggle('on',i===k));$('note').innerHTML='<div>'+html(notes[k])+'</div>'}
+ $('seek').value=t;$('time').textContent=Math.floor(t)+' / 50 s'
+}
+function panels(){
+ document.body.classList.toggle('show',show);
+ for(let [id,p] of [['more','params'],['info','info']]){document.body.classList.toggle(p,panel===p);$(id).classList.toggle('on',panel===p);$(id).setAttribute('aria-expanded',panel===p)}
+}
+function summary(){
+ $('key').innerHTML=html('One simulated day. Includes 200 mL of metabolic water and 200 mL lost in feces. Skin loss includes sweat and evaporation.|Mô hình một ngày, tính cả 200 mL nước chuyển hóa và 200 mL nước ra theo phân. Nước mất qua da gồm mồ hôi và nước bay hơi.');
+ $('legend').textContent=one('Illustrative daily totals • Not drinking targets|Số liệu minh họa trong ngày • Không phải khuyến nghị uống nước')
+}
+function ui(){
+ $('heading').innerHTML=html('Water balance in humans|Cân bằng nước ở người');
+ group('langs',['EN · VI','EN','VI'],lang,i=>{lang=i;ui()});
+ group('views',['Study|Học tập','Presentation|Trình chiếu'],+show,i=>{show=!!i;ui();scrollTo(0,0)},true);
+ group('paths',['Rest|Nghỉ ngơi','Hot day|Trời nóng','Exercise in heat|Vận động khi nóng'],route,i=>{route=i;env=presets[i].slice();ui()},true)
+ group('tabs',stages,step,i=>{t=i*10;render()},true)
+ let labels=['Drinks|Nước uống','Air temperature|Nhiệt độ môi trường','Activity|Mức vận động','Water in food|Nước trong thức ăn'];
+ let limits=[[500,3000,50],[15,40,1],[0,4,1],[200,1200,50]],units=[' mL',' °C',' / 4',' mL']
+ $('settings').innerHTML=labels.map((n,i)=>'<label><output id="o'+i+'">'+env[i]+units[i]+'</output>'+html(n)+'<input type="range" id="v'+i+'" aria-label="'+one(n)+'" min="'+limits[i][0]+'" max="'+limits[i][1]+'" step="'+limits[i][2]+'" value="'+env[i]+'"></label>').join('');
+ labels.forEach((n,i)=>$('v'+i).oninput=e=>{env[i]=+e.target.value;$('o'+i).textContent=env[i]+units[i];route=-1;for(let b of $('paths').children)b.classList.remove('on');render()});
+ for(let [id,name] of Object.entries({more:'Conditions|Điều kiện',info:'Explain|Giải thích',speed:'Speed|Tốc độ',reset:'Restart|Xem lại',full:'Fullscreen|Toàn màn hình',seek:'Stage time|Thời gian',plant:'Body|Cơ thể',detail:'Close-up|Phóng to'})){
+ $(id).title=one(name);$(id).setAttribute('aria-label',one(name));if(['more','info'].includes(id))$(id).innerHTML=html(name)}
+ summary();panels();step=-1;playLabel();render()
+}
+function playLabel(){$('play').textContent=one(running?'Pause|Dừng':'Play|Phát')}
+$('play').onclick=$('plant').onclick=$('detail').onclick=()=>{running=!running;playLabel()};
+$('seek').oninput=e=>{t=+e.target.value;running=false;playLabel();render()};
+$('reset').onclick=()=>{t=loop=flow=0;running=true;render();playLabel()};
+$('more').onclick=()=>{panel=panel==='params'?'':'params';panels()};
+$('info').onclick=()=>{panel=panel==='info'?'':'info';panels()};
+document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key.toLowerCase()==='p'){show=!show;ui();scrollTo(0,0)}if(e.key==='Escape'){panel='';panels()}});
+for(let i=1;i<=8;i++)$('speed').add(new Option(i/4+'×',i/4));$('speed').value=1;
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{show=true;ui();$('full').textContent='F11'});
+function tick(now){if(running&&!document.hidden){let dt=Math.min(.1,(now-(last??now))/1000)*Number($('speed').value);t=(t+dt)%50;render()}last=now;requestAnimationFrame(tick)}
+ui();requestAnimationFrame(tick)
+</script></html>
